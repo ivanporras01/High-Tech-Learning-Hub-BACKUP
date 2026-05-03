@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Course | STEM Learning Hub</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body>
+  <header class="main-header">
+    <h1 id="courseTitle">Course</h1>
+    <p id="courseSubtitle" class="statement">Complete each module step by step: Lesson, Summary, Video, Practice, Quiz, Final Exam, and Certificate.</p>
+
+    <nav class="main-menu">
+      <a href="../index.html">Home</a>
+      <a href="../pages/dashboard.html">Dashboard</a>
+      <a href="../pages/precollege.html">Pre-College</a>
+      <a href="../pages/college.html">College</a>
+      <a href="../pages/adult.html">Adult Education</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+
+    <section id="courseHome">
+      <section class="hero">
+        <h2 id="courseName">STEM Learning Course</h2>
+        <p id="courseDescription">Select a module to begin your learning journey.</p>
+      </section>
+
+      <section id="modulesContainer" class="module-grid"></section>
+
+      <section class="panel" style="margin-top:28px;">
+        <h3>Final Step</h3>
+        <p>Complete all modules first. The Final Exam and Certificate are located after the last module.</p>
+        <div class="action-row">
+          <button class="primary-btn" onclick="openFinalExam()">Open Final Exam</button>
+          <button class="secondary-btn" onclick="openCertificate()">View Certificate</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="moduleMenu" class="hidden">
+      <button class="secondary-btn no-print" onclick="goCourseHome()">← Back to Course Modules</button>
+
+      <div class="panel" style="margin-top:22px;">
+        <h3 id="moduleTitle"></h3>
+        <p id="moduleIntro"></p>
+
+        <div class="section-grid">
+          <article class="section-card" onclick="openSection('lesson')">
+            <h4>Lesson</h4>
+            <p>Learn the key concepts.</p>
+          </article>
+
+          <article class="section-card" onclick="openSection('summary')">
+            <h4>Summary</h4>
+            <p>Review the most important ideas.</p>
+          </article>
+
+          <article class="section-card" onclick="openSection('video')">
+            <h4>Video</h4>
+            <p>Watch or attach a supporting video.</p>
+          </article>
+
+          <article class="section-card" onclick="openSection('practice')">
+            <h4>Practice</h4>
+            <p>Apply what you learned.</p>
+          </article>
+
+          <article class="section-card" onclick="openSection('quiz')">
+            <h4>Quiz</h4>
+            <p>Check your understanding.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contentSection" class="hidden">
+      <button class="secondary-btn no-print" onclick="backToModuleMenu()">← Back to Module Menu</button>
+
+      <div class="panel" style="margin-top:22px;">
+        <h3 id="sectionTitle"></h3>
+        <div id="sectionContent"></div>
+      </div>
+    </section>
+
+    <section id="finalExam" class="hidden">
+      <button class="secondary-btn no-print" onclick="goCourseHome()">← Back to Course Modules</button>
+
+      <div class="panel" style="margin-top:22px;">
+        <h3>Final Exam</h3>
+        <p>Answer the following questions after completing all modules.</p>
+        <ol id="finalExamQuestions"></ol>
+        <div class="action-row">
+          <button class="primary-btn" onclick="openCertificate()">Continue to Certificate</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificate" class="hidden">
+      <button class="secondary-btn no-print" onclick="goCourseHome()">← Back to Course Modules</button>
+
+      <div class="certificate-box" style="margin-top:22px;">
+        <h2>Certificate of Completion</h2>
+        <p>This certificate is proudly presented to</p>
+        <h3 contenteditable="true">Student Name</h3>
+        <p>for successfully completing</p>
+        <h3 id="certificateCourseName">STEM Learning Course</h3>
+        <p>Date: <span id="certificateDate"></span></p>
+        <p style="margin-top:30px;">STEM Learning Hub</p>
+      </div>
+
+      <div class="action-row no-print" style="justify-content:center;">
+        <button class="primary-btn" onclick="window.print()">Print Certificate</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">STEM Learning Hub</footer>
+
+  <script>
+    const courses = {
+      "coding-fundamentals": {
+        title: "Coding Fundamentals",
+        subtitle: "Python, logic, practice, quizzes, final exam and certificate.",
+        description: "Learn programming from zero using Python, instructions, variables, Google Colab, and real practice.",
+        finalExam: [
+          "Explain what coding is in your own words.",
+          "Why is it important to give clear instructions to a computer?",
+          "What does print() do in Python?",
+          "What is a variable and why do programmers use variables?",
+          "Describe one common coding error and how you can fix it."
+        ],
+        modules: [
+          {
+            title: "Module 1: Introduction to Coding and Python",
+            intro: "Students learn programming as instructions, the importance of coding, Python, print(), variables, Google Colab, and common errors.",
+            lesson: `
+              <p><strong>Programming</strong> means giving instructions to a computer so it can complete a task.</p>
+              <p>Computers do not guess. They follow clear instructions step by step. This is why coding requires precision, logic, and testing.</p>
+              <h4>Why coding is important</h4>
+              <ul>
+                <li>Coding helps solve real-world problems.</li>
+                <li>Coding is used in apps, websites, robots, cars, games, and AI systems.</li>
+                <li>Coding teaches logical thinking and problem-solving.</li>
+              </ul>
+              <h4>Python and print()</h4>
+              <p>Python is a beginner-friendly programming language. The command <code>print()</code> displays information on the screen.</p>
+              <pre><code>print("Hello, STEM Learning Hub!")</code></pre>
+              <h4>Variables</h4>
+              <p>A variable stores information that a program can use later.</p>
+              <pre><code>student_name = "Alex"
+score = 95
+print(student_name)
+print(score)</code></pre>
+              <h4>Google Colab</h4>
+              <p>Google Colab lets students write and run Python code online without installing Python on the computer.</p>
+              <h4>Common beginner errors</h4>
+              <ul>
+                <li>Missing quotation marks: <code>print(Hello)</code></li>
+                <li>Misspelling a command: <code>prnt("Hello")</code></li>
+                <li>Forgetting parentheses: <code>print "Hello"</code></li>
+                <li>Using a variable before creating it.</li>
+              </ul>
+            `,
+            summary: `
+              <p>Coding is the process of giving clear instructions to a computer. Python is a popular language for beginners. The <code>print()</code> command shows output, variables store data, and Google Colab helps students practice Python online.</p>
+            `,
+            video: `
+              <div class="video-box">
+                <p><strong>Video Placeholder:</strong> Add a short beginner Python video link here.</p>
+                <p>Recommended topic: Python for beginners, print(), variables, and Google Colab.</p>
+              </div>
+            `,
+            practice: `
+              <h4>Practice Activity 1: First Python Output</h4>
+              <p>Open Google Colab and type:</p>
+              <pre><code>print("My name is ______")
+print("I am learning Python")
+print("Coding helps me solve problems")</code></pre>
+
+              <h4>Practice Activity 2: Variables</h4>
+              <p>Create variables for your name, age, and favorite STEM topic.</p>
+              <pre><code>name = "Maria"
+age = 14
+topic = "Robotics"
+
+print(name)
+print(age)
+print(topic)</code></pre>
+
+              <h4>Practice Activity 3: Fix the Errors</h4>
+              <p>Find and fix the mistakes:</p>
+              <pre><code>prnt("Hello")
+print(Welcome to Python)
+score = 100
+print(scroe)</code></pre>
+            `,
+            quiz: `
+              <p><strong>1. What is programming?</strong></p>
+              <div class="quiz-option correct-answer">A. Giving instructions to a computer</div>
+              <div class="quiz-option">B. Only using the internet</div>
+              <div class="quiz-option">C. Drawing pictures</div>
+
+              <p><strong>2. What does print() do in Python?</strong></p>
+              <div class="quiz-option correct-answer">A. Shows information on the screen</div>
+              <div class="quiz-option">B. Turns off the computer</div>
+              <div class="quiz-option">C. Deletes variables</div>
+
+              <p><strong>3. What is a variable?</strong></p>
+              <div class="quiz-option correct-answer">A. A name that stores information</div>
+              <div class="quiz-option">B. A computer cable</div>
+              <div class="quiz-option">C. A keyboard shortcut</div>
+
+              <p><strong>4. Why is Google Colab helpful?</strong></p>
+              <div class="quiz-option correct-answer">A. It lets students run Python online</div>
+              <div class="quiz-option">B. It only plays videos</div>
+              <div class="quiz-option">C. It replaces all computers</div>
+
+              <p><strong>5. Which line has an error?</strong></p>
+              <div class="quiz-option">A. print("Hello")</div>
+              <div class="quiz-option correct-answer">B. prnt("Hello")</div>
+              <div class="quiz-option">C. score = 10</div>
+            `
+          },
+          {
+            title: "Module 2: Algorithms and Step-by-Step Thinking",
+            intro: "Students learn how algorithms organize instructions to solve problems.",
+            lesson: `<p>An algorithm is a clear step-by-step process used to solve a problem. In coding, the order of steps is very important because computers follow instructions exactly.</p>`,
+            summary: `<p>Algorithms help programmers organize tasks using clear, ordered steps.</p>`,
+            video: `<div class="video-box"><p><strong>Video Placeholder:</strong> Add a video about algorithms and flowcharts.</p></div>`,
+            practice: `<p><strong>Practice:</strong> Write an algorithm for brushing your teeth or logging into a computer.</p>`,
+            quiz: `<p><strong>Question:</strong> Why does the order of steps matter in an algorithm?</p><div class="quiz-option correct-answer">A. Computers follow steps in sequence</div><div class="quiz-option">B. Order never matters</div>`
+          },
+          {
+            title: "Module 3: Variables and Data",
+            intro: "Students learn how programs store and use information.",
+            lesson: `<p>A variable is a container for data. Variables can store text, numbers, and other information that can change while a program runs.</p>`,
+            summary: `<p>Variables help programs remember information and use it later.</p>`,
+            video: `<div class="video-box"><p><strong>Video Placeholder:</strong> Add a video about variables in Python.</p></div>`,
+            practice: `<p><strong>Practice:</strong> Create variables for player name, score, and level.</p>`,
+            quiz: `<p><strong>Question:</strong> What is a variable?</p><div class="quiz-option correct-answer">A. A container for data</div><div class="quiz-option">B. A type of cable</div>`
+          },
+          {
+            title: "Module 4: Conditions and Decisions",
+            intro: "Students learn how programs make decisions using if/else logic.",
+            lesson: `<p>Conditions allow programs to make decisions. An if statement runs code when a condition is true. An else statement can run code when the condition is false.</p>`,
+            summary: `<p>Conditions help programs choose what to do based on information.</p>`,
+            video: `<div class="video-box"><p><strong>Video Placeholder:</strong> Add a video about if/else statements.</p></div>`,
+            practice: `<p><strong>Practice:</strong> Write an if/else rule for a traffic light.</p>`,
+            quiz: `<p><strong>Question:</strong> What does an if statement do?</p><div class="quiz-option correct-answer">A. Makes a decision</div><div class="quiz-option">B. Deletes the computer</div>`
+          },
+          {
+            title: "Module 5: Loops and Repetition",
+            intro: "Students learn how programs repeat actions efficiently.",
+            lesson: `<p>A loop repeats instructions. Loops help avoid writing the same code many times and are useful in games, animations, robotics, and data processing.</p>`,
+            summary: `<p>Loops make programs more efficient by repeating actions automatically.</p>`,
+            video: `<div class="video-box"><p><strong>Video Placeholder:</strong> Add a video about Python loops.</p></div>`,
+            practice: `<p><strong>Practice:</strong> Write an idea for making an LED blink five times using a loop.</p>`,
+            quiz: `<p><strong>Question:</strong> Why do programmers use loops?</p><div class="quiz-option correct-answer">A. To repeat actions efficiently</div><div class="quiz-option">B. To make computers slower</div>`
+          }
+        ]
+      },
+
+      "robotics-electronics": {
+        title: "Robotics & Electronics",
+        subtitle: "Circuits, sensors, robotics, engineering design and certificate.",
+        description: "Explore circuits, sensors, motors, Arduino ideas, and robotics systems.",
+        finalExam: ["What is a circuit?", "What is the role of a sensor?", "Why do robots need motors?", "Describe one robotics project idea.", "Why is testing important in engineering?"],
+        modules: [
+          {title:"Module 1: Introduction to Robotics", intro:"Learn what robots are and how they help people.", lesson:"<p>Robots are machines that can sense, think through code, and act using motors or outputs.</p>", summary:"<p>Robots combine sensors, code, and mechanical systems.</p>", video:"<div class='video-box'><p>Video Placeholder: Introduction to Robotics.</p></div>", practice:"<p>Design a simple robot that helps at school or home.</p>", quiz:"<p>What are three basic parts of a robot?</p>"},
+          {title:"Module 2: Basic Circuits", intro:"Learn voltage, current, switches and LEDs.", lesson:"<p>A circuit is a path that allows electricity to flow.</p>", summary:"<p>Circuits need a power source, path, and load.</p>", video:"<div class='video-box'><p>Video Placeholder: Simple Circuits.</p></div>", practice:"<p>Draw a battery, switch, resistor, and LED circuit.</p>", quiz:"<p>What does a switch do?</p>"},
+          {title:"Module 3: Sensors and Inputs", intro:"Learn how robots collect information.", lesson:"<p>Sensors detect information such as light, distance, temperature, or motion.</p>", summary:"<p>Sensors are inputs that help systems respond to the environment.</p>", video:"<div class='video-box'><p>Video Placeholder: Sensors.</p></div>", practice:"<p>Choose a sensor for a smart car and explain why.</p>", quiz:"<p>What is a sensor?</p>"},
+          {title:"Module 4: Motors and Outputs", intro:"Learn how robots move and act.", lesson:"<p>Motors convert electrical energy into motion.</p>", summary:"<p>Outputs allow a robot to act in the physical world.</p>", video:"<div class='video-box'><p>Video Placeholder: Motors.</p></div>", practice:"<p>Explain how two motors can move a small robot car.</p>", quiz:"<p>What does a motor do?</p>"},
+          {title:"Module 5: Engineering Design Project", intro:"Plan, build, test and improve a robotics project.", lesson:"<p>The engineering design process includes ask, imagine, plan, create, test, and improve.</p>", summary:"<p>Good engineering improves through testing and redesign.</p>", video:"<div class='video-box'><p>Video Placeholder: Engineering Design.</p></div>", practice:"<p>Create a project plan with materials, steps, and testing ideas.</p>", quiz:"<p>Why is testing important?</p>"}
+        ]
+      },
+
+      "ai-digital-creativity": {
+        title: "AI & Digital Creativity",
+        subtitle: "AI tools, responsible use, creative projects, quizzes and certificate.",
+        description: "Learn how AI tools support creativity, writing, images, planning, and innovation.",
+        finalExam: ["What is AI?", "How can AI support creativity?", "What is one responsible AI rule?", "Describe one AI project idea.", "How can humans and AI work together?"],
+        modules: [
+          {title:"Module 1: What is AI?", intro:"Understand basic AI ideas.", lesson:"<p>Artificial Intelligence is technology that can perform tasks that normally require human intelligence.</p>", summary:"<p>AI can help with text, images, ideas, patterns, and decisions.</p>", video:"<div class='video-box'><p>Video Placeholder: What is AI?</p></div>", practice:"<p>List three AI tools you have heard about.</p>", quiz:"<p>What does AI stand for?</p>"},
+          {title:"Module 2: Prompts and Communication", intro:"Learn how to write clear prompts.", lesson:"<p>A prompt is an instruction or question given to an AI tool.</p>", summary:"<p>Better prompts usually create better results.</p>", video:"<div class='video-box'><p>Video Placeholder: Prompting.</p></div>", practice:"<p>Write a prompt asking AI to explain photosynthesis for a 7th grader.</p>", quiz:"<p>What is a prompt?</p>"},
+          {title:"Module 3: AI for Creative Projects", intro:"Use AI to brainstorm and plan projects.", lesson:"<p>AI can support brainstorming, story planning, slide outlines, and visual ideas.</p>", summary:"<p>AI supports creativity but humans must review and improve the work.</p>", video:"<div class='video-box'><p>Video Placeholder: AI Creativity.</p></div>", practice:"<p>Create an AI-supported idea for a STEM poster.</p>", quiz:"<p>Why should humans review AI output?</p>"},
+          {title:"Module 4: Responsible AI", intro:"Use AI safely, ethically and honestly.", lesson:"<p>Responsible AI use includes checking accuracy, protecting privacy, avoiding plagiarism, and giving credit when needed.</p>", summary:"<p>AI should be used as a tool, not as a replacement for learning.</p>", video:"<div class='video-box'><p>Video Placeholder: Responsible AI.</p></div>", practice:"<p>Write three classroom rules for responsible AI use.</p>", quiz:"<p>Name one responsible AI rule.</p>"},
+          {title:"Module 5: AI Innovation Project", intro:"Design a final AI-supported project.", lesson:"<p>An AI innovation project uses AI to help solve a problem or create something useful.</p>", summary:"<p>Good projects combine human creativity with AI support.</p>", video:"<div class='video-box'><p>Video Placeholder: AI Projects.</p></div>", practice:"<p>Plan an AI project with purpose, audience, tools, and final product.</p>", quiz:"<p>What makes an AI project useful?</p>"}
+        ]
+      }
+    };
+
+    courses["python-for-stem"] = {
+      ...courses["coding-fundamentals"],
+      title: "Python for STEM",
+      subtitle: "Python programming for STEM applications.",
+      description: "Use Python for math, science, engineering, and data projects."
+    };
+
+    courses["intro-quantum-computing"] = {
+      title: "Introduction to Quantum Computing",
+      subtitle: "Quantum basics, applications, careers, final exam and certificate.",
+      description: "Learn qubits, superposition, entanglement, quantum circuits, applications, and careers.",
+      finalExam: ["What is a qubit?", "What is superposition?", "What is entanglement?", "Name one quantum application.", "Why is quantum computing important for the future?"],
+      modules: [
+        {title:"Module 1: Quantum Basics", intro:"Learn why quantum computing is different.", lesson:"<p>Quantum computing uses principles of quantum physics to process information in new ways.</p>", summary:"<p>Quantum computers use qubits instead of ordinary bits.</p>", video:"<div class='video-box'><p>Video Placeholder: Quantum basics.</p></div>", practice:"<p>Compare a bit and a qubit in your own words.</p>", quiz:"<p>What is a qubit?</p>"},
+        {title:"Module 2: Superposition", intro:"Understand the idea of multiple possible states.", lesson:"<p>Superposition means a qubit can be represented as a combination of 0 and 1 until measured.</p>", summary:"<p>Superposition is one reason quantum computing can be powerful.</p>", video:"<div class='video-box'><p>Video Placeholder: Superposition.</p></div>", practice:"<p>Draw a simple diagram showing 0, 1, and superposition.</p>", quiz:"<p>What is superposition?</p>"},
+        {title:"Module 3: Entanglement", intro:"Learn about linked quantum states.", lesson:"<p>Entanglement is a quantum connection between particles or qubits where measuring one relates to the other.</p>", summary:"<p>Entanglement is a key quantum resource.</p>", video:"<div class='video-box'><p>Video Placeholder: Entanglement.</p></div>", practice:"<p>Explain entanglement using a simple analogy.</p>", quiz:"<p>Why is entanglement important?</p>"},
+        {title:"Module 4: Quantum Circuits", intro:"Explore gates and simple quantum circuits.", lesson:"<p>Quantum circuits use gates to change qubit states. Examples include X, H, and measurement operations.</p>", summary:"<p>Quantum gates are operations applied to qubits.</p>", video:"<div class='video-box'><p>Video Placeholder: Quantum circuits.</p></div>", practice:"<p>Sketch a simple circuit with one qubit, an H gate, and measurement.</p>", quiz:"<p>What does a quantum gate do?</p>"},
+        {title:"Module 5: Applications and Careers", intro:"Connect quantum computing to real-world fields.", lesson:"<p>Quantum computing may impact cybersecurity, chemistry, optimization, AI, finance, logistics, and advanced research.</p>", summary:"<p>Quantum careers combine physics, computer science, math, and engineering.</p>", video:"<div class='video-box'><p>Video Placeholder: Quantum careers.</p></div>", practice:"<p>Choose one quantum application and explain why it matters.</p>", quiz:"<p>Name one quantum computing application.</p>"}
+      ]
+    };
+
+    courses["iot-embedded-systems"] = courses["robotics-electronics"];
+    courses["iot-embedded-systems"].title = "IoT & Embedded Systems";
+    courses["iot-embedded-systems"].subtitle = "Microcontrollers, sensors, IoT and connected projects.";
+    courses["iot-embedded-systems"].description = "Learn how microcontrollers, sensors, and internet-connected systems work.";
+
+    courses["digital-workplace-skills"] = {
+      title: "Digital Workplace Skills",
+      subtitle: "Office tools, cloud, communication, cybersecurity basics and certificate.",
+      description: "Build practical technology skills for work and lifelong learning.",
+      finalExam: ["Name three digital workplace tools.", "Why is file organization important?", "What is one cybersecurity habit?", "How can cloud tools help teams?", "Describe one skill you improved."],
+      modules: [
+        {title:"Module 1: Computer and File Basics", intro:"Organize files and use computers confidently.", lesson:"<p>Digital workplace skills begin with file organization, folders, naming conventions, and basic computer confidence.</p>", summary:"<p>Organized files save time and reduce mistakes.</p>", video:"<div class='video-box'><p>Video Placeholder: File basics.</p></div>", practice:"<p>Create a folder structure for school or work documents.</p>", quiz:"<p>Why are folders useful?</p>"},
+        {title:"Module 2: Word Processing", intro:"Create professional documents.", lesson:"<p>Word processing tools help create letters, reports, flyers, and professional documents.</p>", summary:"<p>Clear formatting improves communication.</p>", video:"<div class='video-box'><p>Video Placeholder: Word basics.</p></div>", practice:"<p>Create a one-page professional letter.</p>", quiz:"<p>What is word processing?</p>"},
+        {title:"Module 3: Spreadsheets", intro:"Use spreadsheets for data and calculations.", lesson:"<p>Spreadsheets organize data using rows, columns, formulas, charts, and tables.</p>", summary:"<p>Spreadsheets are useful for budgets, grades, inventory, and analysis.</p>", video:"<div class='video-box'><p>Video Placeholder: Excel basics.</p></div>", practice:"<p>Create a simple monthly budget table.</p>", quiz:"<p>What is a spreadsheet formula?</p>"},
+        {title:"Module 4: Presentations", intro:"Create clear visual presentations.", lesson:"<p>Presentation tools help communicate ideas using slides, images, charts, and short text.</p>", summary:"<p>Good presentations are clear, organized, and visually readable.</p>", video:"<div class='video-box'><p>Video Placeholder: PowerPoint basics.</p></div>", practice:"<p>Create a 3-slide presentation about a technology topic.</p>", quiz:"<p>What makes a slide effective?</p>"},
+        {title:"Module 5: Cybersecurity and Cloud Tools", intro:"Use technology safely and collaborate online.", lesson:"<p>Cybersecurity habits include strong passwords, updates, avoiding suspicious links, and protecting personal information.</p>", summary:"<p>Cloud tools help people store, share, and collaborate safely.</p>", video:"<div class='video-box'><p>Video Placeholder: Cybersecurity basics.</p></div>", practice:"<p>Write five safe technology habits.</p>", quiz:"<p>Name one cybersecurity habit.</p>"}
+      ]
+    };
+
+    courses["ai-productivity"] = courses["ai-digital-creativity"];
+    courses["ai-productivity"].title = "AI for Productivity";
+    courses["ai-productivity"].subtitle = "AI tools for planning, writing, organization and problem-solving.";
+    courses["ai-productivity"].description = "Use AI responsibly to improve productivity and learning.";
+
+    courses["tech-career-foundations"] = courses["digital-workplace-skills"];
+    courses["tech-career-foundations"].title = "Tech Career Foundations";
+    courses["tech-career-foundations"].subtitle = "Foundational skills for future technology careers.";
+    courses["tech-career-foundations"].description = "Explore technology careers and build essential digital skills.";
+
+    let currentCourse = null;
+    let currentModuleIndex = 0;
+    const views = ["courseHome", "moduleMenu", "contentSection", "finalExam", "certificate"];
+
+    function getCourseId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("course") || "coding-fundamentals";
+    }
+
+    function hideAllViews() {
+      views.forEach(id => document.getElementById(id).classList.add("hidden"));
+    }
+
+    function loadCourse() {
+      const courseId = getCourseId();
+      currentCourse = courses[courseId] || courses["coding-fundamentals"];
+
+      document.title = currentCourse.title + " | STEM Learning Hub";
+      document.getElementById("courseTitle").textContent = currentCourse.title;
+      document.getElementById("courseSubtitle").textContent = currentCourse.subtitle;
+      document.getElementById("courseName").textContent = currentCourse.title;
+      document.getElementById("courseDescription").textContent = currentCourse.description;
+      document.getElementById("certificateCourseName").textContent = currentCourse.title;
+
+      const modulesContainer = document.getElementById("modulesContainer");
+      modulesContainer.innerHTML = "";
+
+      currentCourse.modules.forEach((module, index) => {
+        const card = document.createElement("article");
+        card.className = "module-card";
+        card.innerHTML = `
+          <h3>${module.title}</h3>
+          <p>${module.intro}</p>
+          <div class="action-row">
+            <button class="primary-btn" onclick="openModule(${index})">Open Module</button>
+          </div>
+        `;
+        modulesContainer.appendChild(card);
+      });
+
+      const finalList = document.getElementById("finalExamQuestions");
+      finalList.innerHTML = "";
+      currentCourse.finalExam.forEach(q => {
+        const li = document.createElement("li");
+        li.textContent = q;
+        finalList.appendChild(li);
+      });
+
+      document.getElementById("certificateDate").textContent = new Date().toLocaleDateString();
+    }
+
+    function goCourseHome(push = true) {
+      hideAllViews();
+      document.getElementById("courseHome").classList.remove("hidden");
+      if (push) history.pushState({ view: "home" }, "", "#home");
+    }
+
+    function openModule(index, push = true) {
+      currentModuleIndex = index;
+      const module = currentCourse.modules[index];
+
+      hideAllViews();
+      document.getElementById("moduleTitle").textContent = module.title;
+      document.getElementById("moduleIntro").textContent = module.intro;
+      document.getElementById("moduleMenu").classList.remove("hidden");
+
+      if (push) history.pushState({ view: "module", module: index }, "", "#module-" + (index + 1));
+    }
+
+    function openSection(sectionName, push = true) {
+      const module = currentCourse.modules[currentModuleIndex];
+      hideAllViews();
+
+      const sectionTitles = {
+        lesson: "Lesson",
+        summary: "Summary",
+        video: "Video",
+        practice: "Practice",
+        quiz: "Quiz"
+      };
+
+      document.getElementById("sectionTitle").textContent =
+        module.title + " | " + sectionTitles[sectionName];
+
+      document.getElementById("sectionContent").innerHTML = module[sectionName] || "<p>Content coming soon.</p>";
+      document.getElementById("contentSection").classList.remove("hidden");
+
+      if (push) {
+        history.pushState(
+          { view: "section", module: currentModuleIndex, section: sectionName },
+          "",
+          "#module-" + (currentModuleIndex + 1) + "-" + sectionName
+        );
+      }
+    }
+
+    function backToModuleMenu() {
+      openModule(currentModuleIndex);
+    }
+
+    function openFinalExam(push = true) {
+      hideAllViews();
+      document.getElementById("finalExam").classList.remove("hidden");
+      if (push) history.pushState({ view: "finalExam" }, "", "#final-exam");
+    }
+
+    function openCertificate(push = true) {
+      hideAllViews();
+      document.getElementById("certificate").classList.remove("hidden");
+      if (push) history.pushState({ view: "certificate" }, "", "#certificate");
+    }
+
+    window.onpopstate = function(event) {
+      if (!event.state) {
+        goCourseHome(false);
+        return;
+      }
+
+      if (event.state.view === "home") goCourseHome(false);
+      if (event.state.view === "module") openModule(event.state.module, false);
+      if (event.state.view === "section") {
+        currentModuleIndex = event.state.module;
+        openSection(event.state.section, false);
+      }
+      if (event.state.view === "finalExam") openFinalExam(false);
+      if (event.state.view === "certificate") openCertificate(false);
+    };
+
+    loadCourse();
+    history.replaceState({ view: "home" }, "", "#home");
+  </script>
+</body>
+</html>
